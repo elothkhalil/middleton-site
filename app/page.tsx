@@ -106,44 +106,43 @@ export default function MiddletonMethodSite() {
   );
 
   return (
-    <div className="min-h-screen bg-black text-zinc-100">
-      {/* NAVBAR */}
-      <header className="sticky top-0 z-40 border-b border-zinc-800 bg-white/70 backdrop-blur">
+    <div className="min-h-screen bg-black text-zinc-50">
+      {/* NAVBAR (dark, over hero) */}
+      <header className="sticky top-0 z-40 border-b border-zinc-800 bg-black/85 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
           {/* BRAND with logo */}
           <div className="flex items-center gap-3">
             <Image
               src="/brand/mm-logo.png"
               alt="Middleton Method logo"
-              width={36}
-              height={36}
+              width={40}
+              height={40}
               priority
-              className="h-9 w-9 rounded-xl ring-1 ring-black/5 shadow-sm object-contain bg-white"
+              className="h-10 w-10 rounded-xl bg-black ring-1 ring-white/10 object-contain"
             />
-            <span className="text-xl font-extrabold tracking-tight text-zinc-900">
-              Middleton Method
-            </span>
+            <span className="text-xl font-extrabold tracking-tight">Middleton Method</span>
           </div>
 
           <nav className="hidden gap-2 md:flex">
-            <a className="px-4 py-2 text-sm text-zinc-700 hover:text-zinc-900" href="#method">
+            <a className="px-4 py-2 text-sm text-zinc-300 hover:text-white" href="#method">
               The Method
             </a>
-            <a className="px-4 py-2 text-sm text-zinc-700 hover:text-zinc-900" href="#programs">
+            <a className="px-4 py-2 text-sm text-zinc-300 hover:text-white" href="#programs">
               Programs
             </a>
-            <a className="px-4 py-2 text-sm text-zinc-700 hover:text-zinc-900" href="#consulting">
+            <a className="px-4 py-2 text-sm text-zinc-300 hover:text-white" href="#consulting">
               Work With Me
             </a>
-            <a className="px-4 py-2 text-sm text-zinc-700 hover:text-zinc-900" href="#about">
+            <a className="px-4 py-2 text-sm text-zinc-300 hover:text-white" href="#about">
               About
             </a>
-            <a className="px-4 py-2 text-sm text-zinc-700 hover:text-zinc-900" href="#contact">
+            <a className="px-4 py-2 text-sm text-zinc-300 hover:text-white" href="#contact">
               Contact
             </a>
           </nav>
 
           <PlatinumButton
+            className="text-sm"
             onClick={() =>
               document.getElementById("consulting")?.scrollIntoView({ behavior: "smooth" })
             }
@@ -153,19 +152,20 @@ export default function MiddletonMethodSite() {
         </div>
       </header>
 
-      {/* HERO (logo + shiny platinum main words) */}
-      <section className="relative overflow-hidden border-b border-zinc-800">
+      {/* HERO: black, metallic lettering + logo */}
+      <section className="relative overflow-hidden border-b border-zinc-800 bg-black">
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-6 py-16 md:grid-cols-2">
           <div>
-            <h1 className="text-4xl font-extrabold leading-tight md:text-5xl">
-              <span className="platinum-text block">Build Explosive Athletes.</span>
-              <span className="platinum-text block mt-1">Move Better, Jump Higher.</span>
+            <h1 className="space-y-1 text-4xl font-extrabold leading-tight md:text-6xl">
+              <span className="metallic-heading block">Develop. Lead. Excel.</span>
+              <span className="metallic-heading block">Unlock Your Potential.</span>
+              <span className="metallic-heading block">Middleton Method.</span>
             </h1>
-            <p className="mt-5 max-w-xl text-lg text-zinc-300">
+            <p className="mt-6 max-w-xl text-lg text-zinc-300">
               Practical systems for jump, agility, and leadership — designed by Coach Mike
               Middleton. In-person or online, for teams and individuals.
             </p>
-            <div className="mt-6 flex gap-3">
+            <div className="mt-6 flex flex-wrap gap-3">
               <PlatinumButton
                 onClick={() =>
                   document.getElementById("programs")?.scrollIntoView({ behavior: "smooth" })
@@ -175,7 +175,7 @@ export default function MiddletonMethodSite() {
               </PlatinumButton>
               <Button
                 variant="outline"
-                className="rounded-2xl border-zinc-300 bg-white/80 hover:bg-white/90 text-zinc-900"
+                className="rounded-2xl border-zinc-600 bg-zinc-900/60 text-zinc-100 hover:bg-zinc-800"
                 onClick={() =>
                   document.getElementById("method")?.scrollIntoView({ behavior: "smooth" })
                 }
@@ -185,42 +185,43 @@ export default function MiddletonMethodSite() {
             </div>
           </div>
 
-          {/* HERO IMAGE: Logo (not Mike's photo) */}
+          {/* HERO IMAGE: Middleton Method logo */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
             className="relative"
           >
-            <div className="relative w-full overflow-hidden rounded-3xl border border-zinc-800 bg-white shadow-[0_30px_80px_rgba(0,0,0,.35)]">
-              <div className="relative aspect-[4/3] md:aspect-[3/4]">
+            <div className="relative mx-auto w-full max-w-md">
+              <div className="absolute -inset-10 rounded-[2.5rem] bg-[radial-gradient(circle_at_top,#ffffff33,transparent_60%)] opacity-70 blur-2xl" />
+              <div className="relative aspect-square overflow-hidden rounded-[2rem] border border-zinc-700 bg-gradient-to-b from-zinc-900 to-black shadow-[0_40px_120px_rgba(0,0,0,.9)] flex items-center justify-center">
                 <Image
-                  src="/brand/mm-logo.png"
+                  src="/brand/mm-logo.svg"
                   alt="Middleton Method"
                   fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-contain p-8 md:p-10"
+                  className="object-contain p-10"
+                  sizes="(max-width: 768px) 80vw, 400px"
                   priority
                 />
               </div>
-              <div className="pointer-events-none absolute inset-0 rounded-3xl ring-1 ring-black/5" />
-              <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0)_0%,rgba(255,255,255,.06)_100%)]" />
             </div>
-            <div className="pointer-events-none absolute inset-x-10 -bottom-6 h-24 rounded-full bg-zinc-900/50 blur-2xl" />
           </motion.div>
         </div>
 
         {/* Quotes Ticker */}
-        <div className="relative border-t border-zinc-800">
+        <div className="relative border-t border-zinc-800 bg-black">
           <div className="absolute inset-0 bg-gradient-to-r from-black via-transparent to-black" />
           <div className="mx-auto max-w-7xl overflow-hidden px-6 py-3">
             <div className="animate-[marquee_30s_linear_infinite] whitespace-nowrap [--gap:4rem]">
               {Array.from({ length: 2 }).map((_, loop) => (
-                <span key={loop} className="mr-[var(--gap)] inline-flex items-center opacity-80">
+                <span
+                  key={loop}
+                  className="mr-[var(--gap)] inline-flex items-center opacity-80 text-zinc-300"
+                >
                   {quotes.map((q, i) => (
                     <span
                       key={`${loop}-${i}`}
-                      className="mr-[var(--gap)] inline-flex items-center text-sm text-zinc-300"
+                      className="mr-[var(--gap)] inline-flex items-center text-sm"
                     >
                       <Quote className="mr-2 h-4 w-4 opacity-60" /> {q}
                     </span>
@@ -232,13 +233,16 @@ export default function MiddletonMethodSite() {
         </div>
       </section>
 
-      {/* THE METHOD */}
-      <section id="method" className="mx-auto max-w-7xl px-6 py-16">
+      {/* THE METHOD (light background) */}
+      <section
+        id="method"
+        className="mx-auto max-w-7xl bg-[#eef0f4] px-6 py-16 text-zinc-900"
+      >
         <div className="grid gap-8 md:grid-cols-3">
           {["Assess", "Build", "Lead"].map((t, i) => (
             <Card
               key={i}
-              className="bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/80 border-zinc-300"
+              className="border-zinc-300 bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/70"
             >
               <CardHeader>
                 <CardTitle>{t}</CardTitle>
@@ -257,7 +261,10 @@ export default function MiddletonMethodSite() {
       </section>
 
       {/* PROGRAMS */}
-      <section id="programs" className="mx-auto max-w-7xl px-6 py-16">
+      <section
+        id="programs"
+        className="mx-auto max-w-7xl bg-[#eef0f4] px-6 py-16 text-zinc-900"
+      >
         <div className="mb-8 flex items-center justify-between">
           <h2 className="text-3xl font-bold">Programs</h2>
           <PlatinumButton onClick={() => setSelectedProgram("vlu")}>
@@ -269,8 +276,10 @@ export default function MiddletonMethodSite() {
           {programs.map((p) => (
             <Card
               key={p.key}
-              className={`bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/80 border-zinc-300 transition ${
-                selectedProgram === p.key ? "ring-2 ring-zinc-400/40" : "hover:bg-white"
+              className={`border-zinc-300 bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/70 transition ${
+                selectedProgram === p.key
+                  ? "ring-2 ring-zinc-400/40"
+                  : "hover:bg-white/90"
               }`}
               onClick={() => setSelectedProgram(p.key)}
             >
@@ -278,9 +287,13 @@ export default function MiddletonMethodSite() {
                 <CardTitle className="flex items-center justify-between">
                   <span>{p.title}</span>
                   {p.status === "soon" ? (
-                    <Badge className="rounded-full bg-zinc-200 text-zinc-700">Coming soon</Badge>
+                    <Badge className="rounded-full bg-zinc-200 text-zinc-700">
+                      Coming soon
+                    </Badge>
                   ) : (
-                    <Badge className="rounded-full bg-emerald-500/15 text-emerald-700">Live</Badge>
+                    <Badge className="rounded-full bg-emerald-500/15 text-emerald-700">
+                      Live
+                    </Badge>
                   )}
                 </CardTitle>
               </CardHeader>
@@ -310,7 +323,7 @@ export default function MiddletonMethodSite() {
         {active?.status === "available" && (
           <div className="mt-12 grid gap-8 md:grid-cols-5">
             <div className="md:col-span-3">
-              <Card className="bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/80 border-zinc-300">
+              <Card className="border-zinc-300 bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/70">
                 <CardHeader>
                   <CardTitle>About {active.title}</CardTitle>
                 </CardHeader>
@@ -335,7 +348,9 @@ export default function MiddletonMethodSite() {
                     </ul>
                   </div>
                   <div>
-                    <h4 className="mb-2 font-semibold text-zinc-900">Success stories</h4>
+                    <h4 className="mb-2 font-semibold text-zinc-900">
+                      Success stories
+                    </h4>
                     <div className="grid gap-4 md:grid-cols-3">
                       {[
                         {
@@ -359,7 +374,9 @@ export default function MiddletonMethodSite() {
                           className="rounded-xl border border-zinc-200 bg-white/60 p-4 text-sm"
                         >
                           <p className="italic opacity-90">“{s.quote}”</p>
-                          <p className="mt-2 text-right text-xs text-zinc-600">— {s.name}</p>
+                          <p className="mt-2 text-right text-xs text-zinc-600">
+                            — {s.name}
+                          </p>
                         </div>
                       ))}
                     </div>
@@ -367,15 +384,17 @@ export default function MiddletonMethodSite() {
                   <div className="flex flex-wrap items-center gap-3">
                     {active.cta ? (
                       <PlatinumButton asChild>
-                        <a href={active.cta.href} target="_blank" rel="noreferrer">
-                          {active.cta.label} <ExternalLink className="ml-2 h-4 w-4" />
+                        <a
+                          href={active.cta.href}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          {active.cta.label}{" "}
+                          <ExternalLink className="ml-2 h-4 w-4" />
                         </a>
                       </PlatinumButton>
                     ) : null}
-                    <Button
-                      variant="outline"
-                      className="rounded-2xl border-zinc-300 bg-white/80 hover:bg-white/90 text-zinc-900"
-                    >
+                    <Button className="rounded-2xl border-zinc-300 bg-white/70 text-zinc-900 hover:bg-white/90">
                       Preview in App
                     </Button>
                   </div>
@@ -384,7 +403,7 @@ export default function MiddletonMethodSite() {
             </div>
 
             <div className="space-y-6 md:col-span-2">
-              <Card className="bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/80 border-zinc-300">
+              <Card className="border-zinc-300 bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/70">
                 <CardHeader>
                   <CardTitle>Program Assets</CardTitle>
                 </CardHeader>
@@ -405,40 +424,46 @@ export default function MiddletonMethodSite() {
         )}
       </section>
 
-      {/* WORK WITH ME / CONSULTING (Mike’s photo here) */}
-      <section id="consulting" className="mx-auto max-w-7xl px-6 py-16">
+      {/* WORK WITH ME / CONSULTING */}
+      <section
+        id="consulting"
+        className="mx-auto max-w-7xl bg-[#eef0f4] px-6 py-16 text-zinc-900"
+      >
         <div className="mb-8">
-          <h2 className="text-3xl font-bold">Work With Me — Coach Mike Consulting</h2>
-          <p className="mt-2 max-w-2xl text-zinc-300">
-            Take your athletes, team, or organization to the next level with personalized coaching
-            and consulting. In-person or virtual.
+          <h2 className="text-3xl font-bold">
+            Work With Me — Coach Mike Consulting
+          </h2>
+          <p className="mt-2 max-w-2xl text-zinc-700">
+            Take your athletes, team, or organization to the next level with
+            personalized coaching and consulting. In-person or virtual.
           </p>
         </div>
 
         <div className="grid gap-8 md:grid-cols-3">
-          <Card className="bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/80 border-zinc-300">
+          <Card className="border-zinc-300 bg:white/80 bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/70">
             <CardHeader>
               <CardTitle>Services</CardTitle>
             </CardHeader>
             <CardContent className="text-zinc-700">
               <ul className="grid gap-3">
                 <li className="flex items-start gap-2">
-                  <CheckCircle2 className="mt-0.5 h-5 w-5 text-emerald-600" /> In-person or virtual
-                  coaching
+                  <CheckCircle2 className="mt-0.5 h-5 w-5 text-emerald-600" />{" "}
+                  In-person or virtual coaching
                 </li>
                 <li className="flex items-start gap-2">
-                  <CheckCircle2 className="mt-0.5 h-5 w-5 text-emerald-600" /> Club consulting
-                  (movement screen, jump testing, team training, program design)
+                  <CheckCircle2 className="mt-0.5 h-5 w-5 text-emerald-600" />{" "}
+                  Club consulting (movement screen, jump testing, team training,
+                  program design)
                 </li>
                 <li className="flex items-start gap-2">
-                  <CheckCircle2 className="mt-0.5 h-5 w-5 text-emerald-600" /> Speaking engagements
-                  or team seminars
+                  <CheckCircle2 className="mt-0.5 h-5 w-5 text-emerald-600" />{" "}
+                  Speaking engagements or team seminars
                 </li>
               </ul>
             </CardContent>
           </Card>
 
-          <Card className="bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/80 border-zinc-300">
+          <Card className="border-zinc-300 bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/70">
             <CardHeader>
               <CardTitle>Inquiry Form</CardTitle>
             </CardHeader>
@@ -449,20 +474,28 @@ export default function MiddletonMethodSite() {
                   e.preventDefault();
                   const form = e.currentTarget as HTMLFormElement;
                   const values = Object.fromEntries(new FormData(form).entries());
-                  await fetch("/api/contact", { method: "POST", body: JSON.stringify(values) });
+                  await fetch("/api/contact", {
+                    method: "POST",
+                    body: JSON.stringify(values),
+                  });
                   alert("Thanks! I’ll get back to you.");
                   form.reset();
                 }}
               >
                 <Input name="name" placeholder="Name" />
                 <Input name="contact" placeholder="Contact (email or phone)" />
-                <Textarea name="message" placeholder="What you're looking for" rows={5} />
+                <Textarea
+                  name="message"
+                  placeholder="What you're looking for"
+                  rows={5}
+                />
                 <PlatinumButton type="submit">Send Inquiry</PlatinumButton>
               </form>
             </CardContent>
           </Card>
 
-          <Card className="bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/80 border-zinc-300 overflow-hidden">
+          {/* Mike's photo */}
+          <Card className="border-zinc-300 bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/70 overflow-hidden">
             <CardHeader>
               <CardTitle>Coach Mike</CardTitle>
             </CardHeader>
@@ -484,18 +517,21 @@ export default function MiddletonMethodSite() {
         </div>
       </section>
 
-      {/* ABOUT / RESOURCES (Mike’s photo here too) */}
-      <section id="about" className="mx-auto max-w-7xl px-6 py-16">
+      {/* ABOUT / RESOURCES */}
+      <section
+        id="about"
+        className="mx-auto max-w-7xl bg-[#eef0f4] px-6 py-16 text-zinc-900"
+      >
         <div className="grid gap-8 md:grid-cols-4">
-          <Card className="bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/80 border-zinc-300 md:col-span-2">
+          <Card className="border-zinc-300 bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/70 md:col-span-2">
             <CardHeader>
               <CardTitle>About Coach Mike</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="grid gap-4 md:grid-cols-2">
                 <div className="text-sm text-zinc-700">
-                  Short bio placeholder. Add coaching background, certifications, and a photo. Keep
-                  it human and practical.
+                  Short bio placeholder. Add coaching background, certifications,
+                  and a photo. Keep it human and practical.
                 </div>
                 <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl border border-zinc-200 bg-white/60">
                   <Image
@@ -510,7 +546,7 @@ export default function MiddletonMethodSite() {
             </CardContent>
           </Card>
 
-          <Card className="bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/80 border-zinc-300">
+          <Card className="border-zinc-300 bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/70">
             <CardHeader>
               <CardTitle>Affiliates</CardTitle>
             </CardHeader>
@@ -535,7 +571,7 @@ export default function MiddletonMethodSite() {
             </CardContent>
           </Card>
 
-          <Card className="bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/80 border-zinc-300">
+          <Card className="border-zinc-300 bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/70">
             <CardHeader>
               <CardTitle>Complimentary Resources</CardTitle>
             </CardHeader>
@@ -562,10 +598,28 @@ export default function MiddletonMethodSite() {
         </div>
       </section>
 
+      {/* TRAIN IN PERSON */}
+      <section className="mx-auto max-w-7xl bg-[#eef0f4] px-6 py-16 text-zinc-900">
+        <Card className="border-zinc-300 bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/70">
+          <CardHeader>
+            <CardTitle>
+              Train with Coach Mike in Person @ Lifetime Johns Creek
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="text-zinc-700">
+            Add schedule details or a Calendly link. Include address and a quick
+            note on facility access.
+          </CardContent>
+        </Card>
+      </section>
+
       {/* CONTACT */}
-      <section id="contact" className="mx-auto max-w-7xl px-6 py-16">
+      <section
+        id="contact"
+        className="mx-auto max-w-7xl bg-[#eef0f4] px-6 py-16 text-zinc-900"
+      >
         <div className="grid gap-8 md:grid-cols-2">
-          <Card className="bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/80 border-zinc-300">
+          <Card className="border-zinc-300 bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/70">
             <CardHeader>
               <CardTitle>Contact</CardTitle>
             </CardHeader>
@@ -586,7 +640,11 @@ export default function MiddletonMethodSite() {
                 </a>
               </div>
               <div className="mt-4 flex items-center gap-3">
-                <a className="hover:opacity-80" href="#" aria-label="Instagram">
+                <a
+                  className="hover:opacity-80"
+                  href="#"
+                  aria-label="Instagram"
+                >
                   <Instagram className="h-5 w-5" />
                 </a>
                 <a className="hover:opacity-80" href="#" aria-label="YouTube">
@@ -598,13 +656,16 @@ export default function MiddletonMethodSite() {
               </div>
             </CardContent>
           </Card>
-          <Card className="bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/80 border-zinc-300">
+          <Card className="border-zinc-300 bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/70">
             <CardHeader>
               <CardTitle>Newsletter</CardTitle>
             </CardHeader>
             <CardContent className="text-sm text-zinc-700">
-              Build an email list with tips & launch updates.
-              <form className="mt-4 flex gap-3" onSubmit={(e) => e.preventDefault()}>
+              Build an email list with tips &amp; launch updates.
+              <form
+                className="mt-4 flex gap-3"
+                onSubmit={(e) => e.preventDefault()}
+              >
                 <Input placeholder="Your email" className="bg-white/70" />
                 <PlatinumButton type="button">Subscribe</PlatinumButton>
               </form>
@@ -614,21 +675,24 @@ export default function MiddletonMethodSite() {
       </section>
 
       {/* FOOTER */}
-      <footer className="border-t border-zinc-800 py-10">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-6 text-sm text-zinc-400 md:flex-row">
-          <p>© {new Date().getFullYear()} Middleton Method. All rights reserved.</p>
+      <footer className="border-t border-zinc-200 bg-[#eef0f4] py-10 text-zinc-700">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-6 text-sm md:flex-row">
+          <p>
+            © {new Date().getFullYear()} Middleton Method. All rights
+            reserved.
+          </p>
           <div className="flex items-center gap-4">
-            <a href="#" className="hover:text-zinc-200">
+            <a href="#" className="hover:text-zinc-900">
               Privacy
             </a>
-            <a href="#" className="hover:text-zinc-200">
+            <a href="#" className="hover:text-zinc-900">
               Terms
             </a>
           </div>
         </div>
       </footer>
 
-      {/* Shiny platinum text + marquee keyframes */}
+      {/* Metallic text + marquee keyframes */}
       <style>{`
         @keyframes marquee {
           0% { transform: translateX(0); }
@@ -638,22 +702,25 @@ export default function MiddletonMethodSite() {
           0% { background-position: 0% 50%; }
           100% { background-position: 200% 50%; }
         }
-        .platinum-text {
+        .metallic-heading {
           background-image: linear-gradient(
             120deg,
-            #9ea4ad 0%,
-            #d9dde3 20%,
-            #f7f9fc 40%,
+            #aeb4bd 0%,
+            #d9dde3 18%,
+            #ffffff 40%,
             #c9cfd8 60%,
-            #aeb4bd 80%,
-            #9ea4ad 100%
+            #a0a6b1 80%,
+            #8f959f 100%
           );
-          background-size: 200% 100%;
+          background-size: 220% 100%;
           -webkit-background-clip: text;
           background-clip: text;
           color: transparent;
-          text-shadow: 0 1px 0 rgba(255,255,255,.25);
-          animation: shineText 3.2s linear infinite;
+          text-shadow:
+            0 10px 18px rgba(0,0,0,.85),
+            0 4px 8px rgba(0,0,0,.8);
+          animation: shineText 3.5s linear infinite;
+          letter-spacing: 0.02em;
         }
       `}</style>
     </div>

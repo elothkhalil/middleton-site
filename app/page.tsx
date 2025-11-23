@@ -185,7 +185,7 @@ export default function MiddletonMethodSite() {
             </div>
           </div>
 
-          {/* HERO IMAGE: Middleton Method logo */}
+          {/* HERO IMAGE: Middleton Method logo, full bleed inside the card */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -193,13 +193,15 @@ export default function MiddletonMethodSite() {
             className="relative"
           >
             <div className="relative mx-auto w-full max-w-md">
+              {/* glow behind */}
               <div className="absolute -inset-10 rounded-[2.5rem] bg-[radial-gradient(circle_at_top,#ffffff33,transparent_60%)] opacity-70 blur-2xl" />
-              <div className="relative aspect-square overflow-hidden rounded-[2rem] border border-zinc-700 bg-gradient-to-b from-zinc-900 to-black shadow-[0_40px_120px_rgba(0,0,0,.9)] flex items-center justify-center">
+              {/* card with NO border, image fills it */}
+              <div className="relative aspect-square overflow-hidden rounded-[2rem] bg-black shadow-[0_40px_120px_rgba(0,0,0,.9)]">
                 <Image
-                  src="/brand/mm-logo.svg"
+                  src="/brand/mm-logo.png"
                   alt="Middleton Method"
                   fill
-                  className="object-contain p-10"
+                  className="object-cover"
                   sizes="(max-width: 768px) 80vw, 400px"
                   priority
                 />
@@ -440,7 +442,7 @@ export default function MiddletonMethodSite() {
         </div>
 
         <div className="grid gap-8 md:grid-cols-3">
-          <Card className="border-zinc-300 bg:white/80 bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/70">
+          <Card className="border-zinc-300 bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/70">
             <CardHeader>
               <CardTitle>Services</CardTitle>
             </CardHeader>

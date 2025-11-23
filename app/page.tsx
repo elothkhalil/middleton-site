@@ -78,7 +78,7 @@ const programs: Program[] = [
     key: "vlu",
     title: "Vertical Leap Unleashed",
     status: "available",
-    img: "/programs/vlu-female.png",
+    img: "/programs/vlu-female.PNG",
     what:
       "A complete jump performance system that builds elastic strength, landing control, and max intent safely.",
     who:
@@ -92,8 +92,8 @@ const programs: Program[] = [
     ],
     cta: { label: "Buy Now", href: "#pay-vlu" },
   },
-  { key: "agility", title: "Agility Unleashed", status: "soon", img: "/programs/agility.png" },
-  { key: "mindset", title: "Midleton Mindset", status: "soon", img: "/programs/mindset.png" },
+  { key: "agility", title: "Agility Unleashed", status: "soon", img: "/programs/agility.PNG" },
+  { key: "mindset", title: "Midleton Mindset", status: "soon", img: "/programs/mindset.PNG" },
   { key: "leadership", title: "Leadership Lab", status: "soon" },
 ];
 
@@ -504,7 +504,7 @@ export default function MiddletonMethodSite() {
             <CardContent>
               <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl border border-zinc-200 bg-white/60">
                 <Image
-                  src="/hero/mike.jpg"
+                  src="/hero/Mike.png"
                   alt="Coach Mike Middleton"
                   fill
                   sizes="(max-width: 1024px) 33vw, 400px"
@@ -537,7 +537,7 @@ export default function MiddletonMethodSite() {
                 </div>
                 <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl border border-zinc-200 bg-white/60">
                   <Image
-                    src="/hero/mike.jpg"
+                    src="/hero/Mike.png"
                     alt="Coach Mike Middleton portrait"
                     fill
                     sizes="(max-width: 1024px) 50vw, 400px"

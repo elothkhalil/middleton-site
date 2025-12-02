@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
@@ -54,12 +54,38 @@ function PlatinumButton({
 }
 
 /* --------------------------------- Data --------------------------------- */
+
+// Hero rotating lines
+const HERO_LINES = [
+  "Develop. Lead. Excel.",
+  "Unlock Your Potential.",
+  "Middleton Method.",
+];
+
+// Quotes ticker (client list + a few originals)
 const quotes = [
-  "Strong hips, light feet.",
+  "Excellence is a standard. Leadership is a behavior.",
+  "TEAM = Together Everyone Achieves More.",
+  "It is amazing how much you can accomplish when it doesn't matter who gets the credit.",
   "Move well before you move more.",
-  "Own the landing, earn the jump.",
-  "Consistency beats intensity when intensity isn’t consistent.",
-  "Sprint, jump, lift — in that order.",
+  "Master Your Habits.",
+  "Be proud of the person you're becoming, even if no one else notices your efforts.",
+  "Champions repeat what most people do occasionally.",
+  "Leaders must be close enough to relate to others, but far enough ahead to motivate them.",
+  "Change your thoughts, change your life.",
+  "Whether you think you can, or you think you can't – you're right.",
+  "Never underestimate your ability, never overestimate your work ethic.",
+  "Everything rises and falls on leadership.",
+  "Leadership is developed, not discovered.",
+  "Don't ever be impressed with goal setting; be impressed with goal getting.",
+  "Win the day.",
+  "You don’t build a business — you build people, then people build the business.",
+  "You don’t rise to the level of your goals — you fall to the level of your systems.",
+  "We are what we repeatedly do. Excellence, then, is not an act, but a habit.",
+  "Slow feet don’t eat — stay grinding.",
+  "I can do all things through Christ who strengthens me.",
+  "Great vision without great people is irrelevant.",
+  "Standards high. Effort relentless. Results Not Optional.",
 ];
 
 type Program = {
@@ -78,7 +104,7 @@ const programs: Program[] = [
     key: "vlu",
     title: "Vertical Leap Unleashed",
     status: "available",
-    img: "/programs/vlu-female.PNG",
+    img: "/programs/vlu-female.png",
     what:
       "A complete jump performance system that builds elastic strength, landing control, and max intent safely.",
     who:
@@ -92,22 +118,49 @@ const programs: Program[] = [
     ],
     cta: { label: "Buy Now", href: "#pay-vlu" },
   },
-  { key: "agility", title: "Agility Unleashed", status: "soon", img: "/programs/agility.PNG" },
-  { key: "mindset", title: "Midleton Mindset", status: "soon", img: "/programs/mindset.PNG" },
-  { key: "leadership", title: "Leadership Lab", status: "soon" },
+  {
+    key: "agility",
+    title: "Agility Unleashed",
+    status: "soon",
+    img: "/programs/agility.png",
+  },
+  {
+    key: "mindset",
+    title: "Midleton Mindset",
+    status: "soon",
+    img: "/programs/mindset.png",
+  },
+  {
+    key: "leadership",
+    title: "Leadership Lab",
+    status: "soon",
+    img: "/programs/Leadership.png",
+  },
 ];
 
 /* ------------------------------- Component ------------------------------ */
+
 export default function MiddletonMethodSite() {
-  const [selectedProgram, setSelectedProgram] = useState<Program["key"]>("vlu");
+  const [selectedProgram, setSelectedProgram] =
+    useState<Program["key"]>("vlu");
   const active = useMemo(
     () => programs.find((p) => p.key === selectedProgram)!,
     [selectedProgram]
   );
 
+  const [heroIndex, setHeroIndex] = useState(0);
+
+  // Rotate hero lines
+  useEffect(() => {
+    const id = setInterval(() => {
+      setHeroIndex((prev) => (prev + 1) % HERO_LINES.length);
+    }, 2600);
+    return () => clearInterval(id);
+  }, []);
+
   return (
     <div className="min-h-screen bg-black text-zinc-50">
-      {/* NAVBAR (dark, over hero) */}
+      {/* NAVBAR */}
       <header className="sticky top-0 z-40 border-b border-zinc-800 bg-black/85 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
           {/* BRAND with logo */}
@@ -118,25 +171,48 @@ export default function MiddletonMethodSite() {
               width={40}
               height={40}
               priority
-              className="h-10 w-10 rounded-xl bg-black ring-1 ring-white/10 object-contain"
+              className="h-10 w-10 rounded-xl bg-black object-contain ring-1 ring-white/10"
             />
-            <span className="text-xl font-extrabold tracking-tight">Middleton Method</span>
+            <span className="text-xl font-extrabold tracking-tight">
+              Middleton Method
+            </span>
           </div>
 
           <nav className="hidden gap-2 md:flex">
-            <a className="px-4 py-2 text-sm text-zinc-300 hover:text-white" href="#method">
+            <a
+              className="px-4 py-2 text-sm text-zinc-300 hover:text-white"
+              href="#method"
+            >
               The Method
             </a>
-            <a className="px-4 py-2 text-sm text-zinc-300 hover:text-white" href="#programs">
+            <a
+              className="px-4 py-2 text-sm text-zinc-300 hover:text-white"
+              href="#programs"
+            >
               Programs
             </a>
-            <a className="px-4 py-2 text-sm text-zinc-300 hover:text-white" href="#consulting">
+            <a
+              className="px-4 py-2 text-sm text-zinc-300 hover:text-white"
+              href="#consulting"
+            >
               Work With Me
             </a>
-            <a className="px-4 py-2 text-sm text-zinc-300 hover:text-white" href="#about">
+            <a
+              className="px-4 py-2 text-sm text-zinc-300 hover:text-white"
+              href="#about"
+            >
               About
             </a>
-            <a className="px-4 py-2 text-sm text-zinc-300 hover:text-white" href="#contact">
+            <a
+              className="px-4 py-2 text-sm text-zinc-300 hover:text-white"
+              href="#resources"
+            >
+              Resources
+            </a>
+            <a
+              className="px-4 py-2 text-sm text-zinc-300 hover:text-white"
+              href="#contact"
+            >
               Contact
             </a>
           </nav>
@@ -144,7 +220,9 @@ export default function MiddletonMethodSite() {
           <PlatinumButton
             className="text-sm"
             onClick={() =>
-              document.getElementById("consulting")?.scrollIntoView({ behavior: "smooth" })
+              document
+                .getElementById("consulting")
+                ?.scrollIntoView({ behavior: "smooth" })
             }
           >
             Get Coaching
@@ -152,23 +230,31 @@ export default function MiddletonMethodSite() {
         </div>
       </header>
 
-      {/* HERO: black, metallic lettering + logo */}
+      {/* HERO */}
       <section className="relative overflow-hidden border-b border-zinc-800 bg-black">
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-6 py-16 md:grid-cols-2">
           <div>
             <h1 className="space-y-1 text-4xl font-extrabold leading-tight md:text-6xl">
-              <span className="metallic-heading block">Develop. Lead. Excel.</span>
-              <span className="metallic-heading block">Unlock Your Potential.</span>
-              <span className="metallic-heading block">Middleton Method.</span>
+              <span className="metallic-heading block">
+                {HERO_LINES[heroIndex]}
+              </span>
             </h1>
+
             <p className="mt-6 max-w-xl text-lg text-zinc-300">
-              Practical systems for jump, agility, and leadership — designed by Coach Mike
-              Middleton. In-person or online, for teams and individuals.
+              Build Athletes. Build Leadership Excellence. Practical systems
+              designed by Coach Mike Middleton. For teams and individuals.
+              Where success and your future meet!
             </p>
+            <p className="mt-2 text-sm font-semibold uppercase tracking-wide text-red-500">
+              *Results Not Optional
+            </p>
+
             <div className="mt-6 flex flex-wrap gap-3">
               <PlatinumButton
                 onClick={() =>
-                  document.getElementById("programs")?.scrollIntoView({ behavior: "smooth" })
+                  document
+                    .getElementById("programs")
+                    ?.scrollIntoView({ behavior: "smooth" })
                 }
               >
                 Explore Programs
@@ -177,7 +263,9 @@ export default function MiddletonMethodSite() {
                 variant="outline"
                 className="rounded-2xl border-zinc-600 bg-zinc-900/60 text-zinc-100 hover:bg-zinc-800"
                 onClick={() =>
-                  document.getElementById("method")?.scrollIntoView({ behavior: "smooth" })
+                  document
+                    .getElementById("method")
+                    ?.scrollIntoView({ behavior: "smooth" })
                 }
               >
                 The Method
@@ -185,7 +273,7 @@ export default function MiddletonMethodSite() {
             </div>
           </div>
 
-          {/* HERO IMAGE: Middleton Method logo, full bleed inside the card */}
+          {/* HERO IMAGE: Middleton Method logo full bleed */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -193,15 +281,13 @@ export default function MiddletonMethodSite() {
             className="relative"
           >
             <div className="relative mx-auto w-full max-w-md">
-              {/* glow behind */}
               <div className="absolute -inset-10 rounded-[2.5rem] bg-[radial-gradient(circle_at_top,#ffffff33,transparent_60%)] opacity-70 blur-2xl" />
-              {/* card with NO border, image fills it */}
-              <div className="relative aspect-square overflow-hidden rounded-[2rem] bg-black shadow-[0_40px_120px_rgba(0,0,0,.9)]">
+              <div className="relative flex aspect-square items-center justify-center overflow-hidden rounded-[2rem] border border-zinc-700 bg-gradient-to-b from-zinc-900 to-black shadow-[0_40px_120px_rgba(0,0,0,.9)]">
                 <Image
                   src="/brand/mm-logo.png"
                   alt="Middleton Method"
                   fill
-                  className="object-cover"
+                  className="object-contain"
                   sizes="(max-width: 768px) 80vw, 400px"
                   priority
                 />
@@ -210,15 +296,15 @@ export default function MiddletonMethodSite() {
           </motion.div>
         </div>
 
-        {/* Quotes Ticker */}
+        {/* Quotes Ticker – faster scroll */}
         <div className="relative border-t border-zinc-800 bg-black">
           <div className="absolute inset-0 bg-gradient-to-r from-black via-transparent to-black" />
           <div className="mx-auto max-w-7xl overflow-hidden px-6 py-3">
-            <div className="animate-[marquee_30s_linear_infinite] whitespace-nowrap [--gap:4rem]">
+            <div className="animate-[marquee_18s_linear_infinite] whitespace-nowrap [--gap:4rem]">
               {Array.from({ length: 2 }).map((_, loop) => (
                 <span
                   key={loop}
-                  className="mr-[var(--gap)] inline-flex items-center opacity-80 text-zinc-300"
+                  className="mr-[var(--gap)] inline-flex items-center text-zinc-300 opacity-80"
                 >
                   {quotes.map((q, i) => (
                     <span
@@ -235,7 +321,7 @@ export default function MiddletonMethodSite() {
         </div>
       </section>
 
-      {/* THE METHOD (light background) */}
+      {/* THE METHOD */}
       <section
         id="method"
         className="mx-auto max-w-7xl bg-[#eef0f4] px-6 py-16 text-zinc-900"
@@ -331,15 +417,21 @@ export default function MiddletonMethodSite() {
                 </CardHeader>
                 <CardContent className="space-y-6 text-zinc-700">
                   <div>
-                    <h4 className="mb-1 font-semibold text-zinc-900">What it is</h4>
+                    <h4 className="mb-1 font-semibold text-zinc-900">
+                      What it is
+                    </h4>
                     <p>{active.what}</p>
                   </div>
                   <div>
-                    <h4 className="mb-1 font-semibold text-zinc-900">Who it's for</h4>
+                    <h4 className="mb-1 font-semibold text-zinc-900">
+                      Who it's for
+                    </h4>
                     <p>{active.who}</p>
                   </div>
                   <div>
-                    <h4 className="mb-2 font-semibold text-zinc-900">What's included</h4>
+                    <h4 className="mb-2 font-semibold text-zinc-900">
+                      What's included
+                    </h4>
                     <ul className="grid gap-2">
                       {active.includes!.map((it) => (
                         <li key={it} className="flex items-start gap-2">
@@ -391,7 +483,7 @@ export default function MiddletonMethodSite() {
                           target="_blank"
                           rel="noreferrer"
                         >
-                          {active.cta.label}{" "}
+                          {active.cta.label}
                           <ExternalLink className="ml-2 h-4 w-4" />
                         </a>
                       </PlatinumButton>
@@ -435,7 +527,7 @@ export default function MiddletonMethodSite() {
           <h2 className="text-3xl font-bold">
             Work With Me — Coach Mike Consulting
           </h2>
-          <p className="mt-2 max-w-2xl text-zinc-700">
+        <p className="mt-2 max-w-2xl text-zinc-700">
             Take your athletes, team, or organization to the next level with
             personalized coaching and consulting. In-person or virtual.
           </p>
@@ -449,16 +541,16 @@ export default function MiddletonMethodSite() {
             <CardContent className="text-zinc-700">
               <ul className="grid gap-3">
                 <li className="flex items-start gap-2">
-                  <CheckCircle2 className="mt-0.5 h-5 w-5 text-emerald-600" />{" "}
+                  <CheckCircle2 className="mt-0.5 h-5 w-5 text-emerald-600" />
                   In-person or virtual coaching
                 </li>
                 <li className="flex items-start gap-2">
-                  <CheckCircle2 className="mt-0.5 h-5 w-5 text-emerald-600" />{" "}
-                  Club consulting (movement screen, jump testing, team training,
-                  program design)
+                  <CheckCircle2 className="mt-0.5 h-5 w-5 text-emerald-600" />
+                  Club consulting (movement screen, jump testing, team
+                  training, program design)
                 </li>
                 <li className="flex items-start gap-2">
-                  <CheckCircle2 className="mt-0.5 h-5 w-5 text-emerald-600" />{" "}
+                  <CheckCircle2 className="mt-0.5 h-5 w-5 text-emerald-600" />
                   Speaking engagements or team seminars
                 </li>
               </ul>
@@ -475,7 +567,9 @@ export default function MiddletonMethodSite() {
                 onSubmit={async (e) => {
                   e.preventDefault();
                   const form = e.currentTarget as HTMLFormElement;
-                  const values = Object.fromEntries(new FormData(form).entries());
+                  const values = Object.fromEntries(
+                    new FormData(form).entries()
+                  );
                   await fetch("/api/contact", {
                     method: "POST",
                     body: JSON.stringify(values),
@@ -497,14 +591,14 @@ export default function MiddletonMethodSite() {
           </Card>
 
           {/* Mike's photo */}
-          <Card className="border-zinc-300 bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/70 overflow-hidden">
+          <Card className="overflow-hidden border-zinc-300 bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/70">
             <CardHeader>
               <CardTitle>Coach Mike</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl border border-zinc-200 bg-white/60">
                 <Image
-                  src="/hero/Mike.png"
+                  src="/hero/mike.png"
                   alt="Coach Mike Middleton"
                   fill
                   sizes="(max-width: 1024px) 33vw, 400px"
@@ -519,7 +613,7 @@ export default function MiddletonMethodSite() {
         </div>
       </section>
 
-      {/* ABOUT / RESOURCES */}
+      {/* ABOUT */}
       <section
         id="about"
         className="mx-auto max-w-7xl bg-[#eef0f4] px-6 py-16 text-zinc-900"
@@ -532,12 +626,12 @@ export default function MiddletonMethodSite() {
             <CardContent>
               <div className="grid gap-4 md:grid-cols-2">
                 <div className="text-sm text-zinc-700">
-                  Short bio placeholder. Add coaching background, certifications,
-                  and a photo. Keep it human and practical.
+                  Short bio placeholder. Add coaching background,
+                  certifications, and a photo. Keep it human and practical.
                 </div>
                 <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl border border-zinc-200 bg-white/60">
                   <Image
-                    src="/hero/Mike.png"
+                    src="/hero/mike.png"
                     alt="Coach Mike Middleton portrait"
                     fill
                     sizes="(max-width: 1024px) 50vw, 400px"
@@ -580,23 +674,158 @@ export default function MiddletonMethodSite() {
             <CardContent className="text-sm text-zinc-700">
               <ul className="space-y-2">
                 <li>
-                  <a className="underline underline-offset-4" href="#">
-                    Warm-up PDF
-                  </a>
-                </li>
-                <li>
-                  <a className="underline underline-offset-4" href="#">
-                    Landing checklist
-                  </a>
-                </li>
-                <li>
-                  <a className="underline underline-offset-4" href="#">
-                    Jump day template
-                  </a>
+                  Warm-up PDF, jump day template, and more live below in the
+                  Performance Tools & Resources section.
                 </li>
               </ul>
             </CardContent>
           </Card>
+        </div>
+      </section>
+
+      {/* PERFORMANCE TOOLS & RESOURCES (charts + doc downloads) */}
+      <section
+        id="resources"
+        className="mx-auto max-w-7xl bg-[#eef0f4] px-6 py-16 text-zinc-900"
+      >
+        <div className="mb-8">
+          <h2 className="text-3xl font-bold">Performance Tools & Resources</h2>
+          <p className="mt-2 max-w-2xl text-zinc-700">
+            Practical tools athletes and coaches can use right away — vertical
+            jump standards, RPE guidance, and plug-and-play warm-up, training
+            hours, and recovery frameworks.
+          </p>
+        </div>
+
+        <div className="grid gap-8 lg:grid-cols-2">
+          {/* Charts */}
+          <div className="space-y-6">
+            <Card className="border-zinc-300 bg-white">
+              <CardHeader>
+                <CardTitle>Vertical Leap — Height in Inches</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl border border-zinc-200 bg-white">
+                  <Image
+                    src="/resources/Vertical Leap Norms_Middleton Method.png"
+                    alt="Middleton Method Vertical Leap height in inches chart"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 480px"
+                    className="object-contain p-2"
+                  />
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="border-zinc-300 bg-white">
+              <CardHeader>
+                <CardTitle>Rating of Perceived Exertion (RPE Scale)</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl border border-zinc-200 bg-black">
+                  <Image
+                    src="/resources/rpe-scale.png"
+                    alt="Middleton Method Rating of Perceived Exertion scale"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 480px"
+                    className="object-contain p-2"
+                  />
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Downloadable guides – filenames EXACT as client provided */}
+          <div>
+            <h3 className="text-xl font-semibold">Downloadable Training Guides</h3>
+            <p className="mt-2 text-sm text-zinc-700">
+              These files keep the exact filenames your athletes and coaches already
+              recognize. <span className="font-semibold">Click a card to download.</span>
+            </p>
+
+            <div className="mt-6 grid gap-6 sm:grid-cols-2">
+              {/* Dynamic Warm-Up */}
+              <a
+                href="/resources/Dynamic_Warmup_Middleton_Method_Final.docx"
+                download="Dynamic_Warmup_Middleton_Method_Final.docx"
+                className="block h-full"
+              >
+                <Card className="flex h-full flex-col justify-between border-zinc-300 bg-white/90 transition hover:-translate-y-0.5 hover:shadow-lg cursor-pointer">
+                  <CardHeader>
+                    <CardTitle>Dynamic Warm-Up</CardTitle>
+                  </CardHeader>
+                  <CardContent className="flex flex-1 flex-col justify-between text-sm text-zinc-700">
+                    <p>
+                      Dynamic warm-up sequence to prep joints, tendons, and nervous
+                      system before jump or speed sessions.
+                    </p>
+                    <div className="mt-4 flex items-center justify-between text-xs text-zinc-500">
+                      <span className="truncate">
+                        Dynamic_Warmup_Middleton_Method_Final.docx
+                      </span>
+                      <span className="rounded-full bg-emerald-50 px-3 py-1 text-[11px] font-semibold text-emerald-700">
+                        Download
+                      </span>
+                    </div>
+                  </CardContent>
+                </Card>
+              </a>
+
+              {/* Training Hours Recommendation */}
+              <a
+                href="/resources/Middleton Method Training Hours Recommendation (2).docx"
+                download="Middleton Method Training Hours Recommendation (2).docx"
+                className="block h-full"
+              >
+                <Card className="flex h-full flex-col justify-between border-zinc-300 bg-white/90 transition hover:-translate-y-0.5 hover:shadow-lg cursor-pointer">
+                  <CardHeader>
+                    <CardTitle>Training Hours Recommendation</CardTitle>
+                  </CardHeader>
+                  <CardContent className="flex flex-1 flex-col justify-between text-sm text-zinc-700">
+                    <p>
+                      Recommended training hours and structure across age groups so work
+                      and recovery stay in balance.
+                    </p>
+                    <div className="mt-4 flex items-center justify-between text-xs text-zinc-500">
+                      <span className="truncate">
+                        Middleton Method Training Hours Recommendation (2).docx
+                      </span>
+                      <span className="rounded-full bg-emerald-50 px-3 py-1 text-[11px] font-semibold text-emerald-700">
+                        Download
+                      </span>
+                    </div>
+                  </CardContent>
+                </Card>
+              </a>
+
+              {/* Post-Workout Recovery */}
+              <a
+                href="/resources/Post_Workout_Recovery_Middleton_Method_Final.docx"
+                download="Post_Workout_Recovery_Middleton_Method_Final.docx"
+                className="block h-full sm:col-span-2"
+              >
+                <Card className="flex h-full flex-col justify-between border-zinc-300 bg-white/90 transition hover:-translate-y-0.5 hover:shadow-lg cursor-pointer">
+                  <CardHeader>
+                    <CardTitle>Post-Workout Recovery</CardTitle>
+                  </CardHeader>
+                  <CardContent className="flex flex-1 flex-col justify-between text-sm text-zinc-700">
+                    <p>
+                      Simple recovery framework (nutrition, sleep, soft-tissue) to help
+                      athletes absorb the work and stay healthy.
+                    </p>
+                    <div className="mt-4 flex items-center justify-between text-xs text-zinc-500">
+                      <span className="truncate">
+                        Post_Workout_Recovery_Middleton_Method_Final.docx
+                      </span>
+                      <span className="rounded-full bg-emerald-50 px-3 py-1 text-[11px] font-semibold text-emerald-700">
+                        Download
+                      </span>
+                    </div>
+                  </CardContent>
+                </Card>
+              </a>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -680,8 +909,7 @@ export default function MiddletonMethodSite() {
       <footer className="border-t border-zinc-200 bg-[#eef0f4] py-10 text-zinc-700">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-6 text-sm md:flex-row">
           <p>
-            © {new Date().getFullYear()} Middleton Method. All rights
-            reserved.
+            © {new Date().getFullYear()} Middleton Method. All rights reserved.
           </p>
           <div className="flex items-center gap-4">
             <a href="#" className="hover:text-zinc-900">

@@ -62,7 +62,7 @@ const HERO_LINES = [
   "Middleton Method.",
 ];
 
-// Quotes ticker (client list + a few originals)
+// Quotes ticker
 const quotes = [
   "Excellence is a standard. Leadership is a behavior.",
   "TEAM = Together Everyone Achieves More.",
@@ -245,7 +245,7 @@ export default function MiddletonMethodSite() {
               designed by Coach Mike Middleton. For teams and individuals.
               Where success and your future meet!
             </p>
-            <p className="mt-2 text-sm font-semibold uppercase tracking-wide text-red-500">
+            <p className="mt-2 text-sm font-semibold uppercase tracking-wide text-emerald-400">
               *Results Not Optional
             </p>
 
@@ -465,7 +465,7 @@ export default function MiddletonMethodSite() {
                       ].map((s) => (
                         <div
                           key={s.name}
-                          className="rounded-xl border border-zinc-200 bg-white/60 p-4 text-sm"
+                          className="rounded-xl border border-zinc-200 bg.white/60 p-4 text-sm"
                         >
                           <p className="italic opacity-90">“{s.quote}”</p>
                           <p className="mt-2 text-right text-xs text-zinc-600">
@@ -527,7 +527,7 @@ export default function MiddletonMethodSite() {
           <h2 className="text-3xl font-bold">
             Work With Me — Coach Mike Consulting
           </h2>
-        <p className="mt-2 max-w-2xl text-zinc-700">
+          <p className="mt-2 max-w-2xl text-zinc-700">
             Take your athletes, team, or organization to the next level with
             personalized coaching and consulting. In-person or virtual.
           </p>
@@ -598,7 +598,7 @@ export default function MiddletonMethodSite() {
             <CardContent>
               <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl border border-zinc-200 bg-white/60">
                 <Image
-                  src="/hero/mike.png"
+                  src="/hero/mike.jpg"
                   alt="Coach Mike Middleton"
                   fill
                   sizes="(max-width: 1024px) 33vw, 400px"
@@ -631,7 +631,7 @@ export default function MiddletonMethodSite() {
                 </div>
                 <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl border border-zinc-200 bg-white/60">
                   <Image
-                    src="/hero/mike.png"
+                    src="/hero/mike.jpg"
                     alt="Coach Mike Middleton portrait"
                     fill
                     sizes="(max-width: 1024px) 50vw, 400px"
@@ -683,7 +683,7 @@ export default function MiddletonMethodSite() {
         </div>
       </section>
 
-      {/* PERFORMANCE TOOLS & RESOURCES (charts + doc downloads) */}
+      {/* PERFORMANCE TOOLS & RESOURCES */}
       <section
         id="resources"
         className="mx-auto max-w-7xl bg-[#eef0f4] px-6 py-16 text-zinc-900"
@@ -698,21 +698,24 @@ export default function MiddletonMethodSite() {
         </div>
 
         <div className="grid gap-8 lg:grid-cols-2">
-          {/* Charts */}
+          {/* Charts – now scale nicely on mobile */}
           <div className="space-y-6">
             <Card className="border-zinc-300 bg-white">
               <CardHeader>
                 <CardTitle>Vertical Leap — Height in Inches</CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl border border-zinc-200 bg-white">
-                  <Image
-                    src="/resources/Vertical Leap Norms_Middleton Method.png"
-                    alt="Middleton Method Vertical Leap height in inches chart"
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 480px"
-                    className="object-contain p-2"
-                  />
+                <div className="mx-auto w-full max-w-md md:max-w-full">
+                  <div className="overflow-hidden rounded-xl border border-zinc-200 bg-white">
+                    <Image
+                      src="/resources/Vertical Leap Norms_Middleton Method.png"
+                      alt="Middleton Method Vertical Leap height in inches chart"
+                      width={900}
+                      height={1300}
+                      className="h-auto w-full object-contain"
+                      priority
+                    />
+                  </div>
                 </div>
               </CardContent>
             </Card>
@@ -722,108 +725,110 @@ export default function MiddletonMethodSite() {
                 <CardTitle>Rating of Perceived Exertion (RPE Scale)</CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl border border-zinc-200 bg-black">
-                  <Image
-                    src="/resources/rpe-scale.png"
-                    alt="Middleton Method Rating of Perceived Exertion scale"
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 480px"
-                    className="object-contain p-2"
-                  />
+                <div className="mx-auto w-full max-w-md md:max-w-full">
+                  <div className="overflow-hidden rounded-xl border border-zinc-200 bg-black">
+                    <Image
+                      src="/resources/rpe-scale.png"
+                      alt="Middleton Method Rating of Perceived Exertion scale"
+                      width={900}
+                      height={1300}
+                      className="h-auto w-full object-contain"
+                    />
+                  </div>
                 </div>
               </CardContent>
             </Card>
           </div>
 
-          {/* Downloadable guides – filenames EXACT as client provided */}
+          {/* Downloadable guides */}
           <div>
-            <h3 className="text-xl font-semibold">Downloadable Training Guides</h3>
+            <h3 className="text-xl font-semibold">
+              Downloadable Training Guides
+            </h3>
             <p className="mt-2 text-sm text-zinc-700">
-              These files keep the exact filenames your athletes and coaches already
-              recognize. <span className="font-semibold">Click a card to download.</span>
+              These files keep the exact filenames your athletes and coaches
+              already recognize. Click a card to download.
             </p>
 
             <div className="mt-6 grid gap-6 sm:grid-cols-2">
               {/* Dynamic Warm-Up */}
-              <a
-                href="/resources/Dynamic_Warmup_Middleton_Method_Final.docx"
-                download="Dynamic_Warmup_Middleton_Method_Final.docx"
-                className="block h-full"
+              <Card
+                className="flex cursor-pointer flex-col justify-between border-zinc-300 bg-white/90 transition hover:-translate-y-0.5 hover:shadow-md"
+                onClick={() => {
+                  window.location.href =
+                    "/resources/Dynamic_Warmup_Middleton_Method_Final.docx";
+                }}
               >
-                <Card className="flex h-full flex-col justify-between border-zinc-300 bg-white/90 transition hover:-translate-y-0.5 hover:shadow-lg cursor-pointer">
-                  <CardHeader>
-                    <CardTitle>Dynamic Warm-Up</CardTitle>
-                  </CardHeader>
-                  <CardContent className="flex flex-1 flex-col justify-between text-sm text-zinc-700">
-                    <p>
-                      Dynamic warm-up sequence to prep joints, tendons, and nervous
-                      system before jump or speed sessions.
-                    </p>
-                    <div className="mt-4 flex items-center justify-between text-xs text-zinc-500">
-                      <span className="truncate">
-                        Dynamic_Warmup_Middleton_Method_Final.docx
-                      </span>
-                      <span className="rounded-full bg-emerald-50 px-3 py-1 text-[11px] font-semibold text-emerald-700">
-                        Download
-                      </span>
-                    </div>
-                  </CardContent>
-                </Card>
-              </a>
+                <CardHeader>
+                  <CardTitle>Dynamic Warm-Up</CardTitle>
+                </CardHeader>
+                <CardContent className="flex h-full flex-col justify-between text-sm text-zinc-700">
+                  <p>
+                    Dynamic warm-up sequence to prep joints, tendons, and
+                    nervous system before jump or speed sessions.
+                  </p>
+                  <div className="mt-3 flex items-center justify-between text-xs text-zinc-500">
+                    <span>Dynamic_Warmup_Middleton_Method_Final.docx</span>
+                    <span className="rounded-full bg-emerald-100 px-3 py-1 text-[11px] font-semibold text-emerald-700">
+                      Download
+                    </span>
+                  </div>
+                </CardContent>
+              </Card>
 
               {/* Training Hours Recommendation */}
-              <a
-                href="/resources/Middleton Method Training Hours Recommendation (2).docx"
-                download="Middleton Method Training Hours Recommendation (2).docx"
-                className="block h-full"
+              <Card
+                className="flex cursor-pointer flex-col justify-between border-zinc-300 bg-white/90 transition hover:-translate-y-0.5 hover:shadow-md"
+                onClick={() => {
+                  window.location.href =
+                    "/resources/Middleton Method Training Hours Recommendation (2).docx";
+                }}
               >
-                <Card className="flex h-full flex-col justify-between border-zinc-300 bg-white/90 transition hover:-translate-y-0.5 hover:shadow-lg cursor-pointer">
-                  <CardHeader>
-                    <CardTitle>Training Hours Recommendation</CardTitle>
-                  </CardHeader>
-                  <CardContent className="flex flex-1 flex-col justify-between text-sm text-zinc-700">
-                    <p>
-                      Recommended training hours and structure across age groups so work
-                      and recovery stay in balance.
-                    </p>
-                    <div className="mt-4 flex items-center justify-between text-xs text-zinc-500">
-                      <span className="truncate">
-                        Middleton Method Training Hours Recommendation (2).docx
-                      </span>
-                      <span className="rounded-full bg-emerald-50 px-3 py-1 text-[11px] font-semibold text-emerald-700">
-                        Download
-                      </span>
-                    </div>
-                  </CardContent>
-                </Card>
-              </a>
+                <CardHeader>
+                  <CardTitle>Training Hours Recommendation</CardTitle>
+                </CardHeader>
+                <CardContent className="flex h-full flex-col justify-between text-sm text-zinc-700">
+                  <p>
+                    Recommended training hours and structure across age groups
+                    so work and recovery stay in balance.
+                  </p>
+                  <div className="mt-3 flex items-center justify-between text-xs text-zinc-500">
+                    <span>
+                      Middleton Method Training Hours Recommendation (2).docx
+                    </span>
+                    <span className="rounded-full bg-emerald-100 px-3 py-1 text-[11px] font-semibold text-emerald-700">
+                      Download
+                    </span>
+                  </div>
+                </CardContent>
+              </Card>
 
               {/* Post-Workout Recovery */}
-              <a
-                href="/resources/Post_Workout_Recovery_Middleton_Method_Final.docx"
-                download="Post_Workout_Recovery_Middleton_Method_Final.docx"
-                className="block h-full sm:col-span-2"
+              <Card
+                className="sm:col-span-2 flex cursor-pointer flex-col justify-between border-zinc-300 bg-white/90 transition hover:-translate-y-0.5 hover:shadow-md"
+                onClick={() => {
+                  window.location.href =
+                    "/resources/Post_Workout_Recovery_Middleton_Method_Final.docx";
+                }}
               >
-                <Card className="flex h-full flex-col justify-between border-zinc-300 bg-white/90 transition hover:-translate-y-0.5 hover:shadow-lg cursor-pointer">
-                  <CardHeader>
-                    <CardTitle>Post-Workout Recovery</CardTitle>
-                  </CardHeader>
-                  <CardContent className="flex flex-1 flex-col justify-between text-sm text-zinc-700">
-                    <p>
-                      Simple recovery framework (nutrition, sleep, soft-tissue) to help
-                      athletes absorb the work and stay healthy.
-                    </p>
-                    <div className="mt-4 flex items-center justify-between text-xs text-zinc-500">
-                      <span className="truncate">
-                        Post_Workout_Recovery_Middleton_Method_Final.docx
-                      </span>
-                      <span className="rounded-full bg-emerald-50 px-3 py-1 text-[11px] font-semibold text-emerald-700">
-                        Download
-                      </span>
-                    </div>
-                  </CardContent>
-                </Card>
-              </a>
+                <CardHeader>
+                  <CardTitle>Post-Workout Recovery</CardTitle>
+                </CardHeader>
+                <CardContent className="flex h-full flex-col justify-between text-sm text-zinc-700">
+                  <p>
+                    Simple recovery framework (nutrition, sleep, soft-tissue) to
+                    help athletes absorb the work and stay healthy.
+                  </p>
+                  <div className="mt-3 flex items-center justify-between text-xs text-zinc-500">
+                    <span>
+                      Post_Workout_Recovery_Middleton_Method_Final.docx
+                    </span>
+                    <span className="rounded-full bg-emerald-100 px-3 py-1 text-[11px] font-semibold text-emerald-700">
+                      Download
+                    </span>
+                  </div>
+                </CardContent>
+              </Card>
             </div>
           </div>
         </div>
